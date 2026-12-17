@@ -38,17 +38,18 @@ nav a:hover{opacity:1;color:var(--brasa-2)}
 .tel-cab{font-weight:700;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:999px;backdrop-filter:blur(6px)}
 
 /* Hero */
-.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;background:var(--carbon);overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.82) 0%,rgba(20,14,10,.45) 48%,rgba(20,14,10,0) 75%),linear-gradient(0deg,rgba(20,14,10,.55),rgba(20,14,10,0) 40%)}
-.hero .wrap{position:relative;z-index:2;padding:0 0 11vh}
-.hero h1{font-size:clamp(2.6rem,6vw,5rem);max-width:12ch;margin:14px 0 20px}
+.hero{position:relative;background:radial-gradient(120% 90% at 80% 40%,#3a2418 0%,var(--carbon) 60%);color:#fff;padding:150px 0 90px!important;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.6rem);max-width:12ch;margin:14px 0 20px}
 .hero h1 em{font-style:italic;color:#f3a66b}
-.hero p{font-size:1.2rem;max-width:34ch;opacity:.92;margin:0 0 32px}
+.hero p{font-size:1.2rem;max-width:34ch;opacity:.9;margin:0 0 32px}
 .hero .btns{display:flex;gap:14px;flex-wrap:wrap}
-.sello{position:absolute;right:4%;bottom:10vh;z-index:2;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;line-height:1.1;backdrop-filter:blur(4px);background:rgba(28,22,19,.35)}
-.sello b{display:block;font-size:2.3rem}
-.sello span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-family:Manrope,sans-serif}
+.hero .foto{position:relative}
+.hero .foto img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.hero .foto .mini{position:absolute;left:-40px;bottom:-34px;width:42%;aspect-ratio:1;border-radius:18px;border:6px solid var(--carbon)}
+.sello{position:absolute;right:-18px;top:-30px;width:130px;height:130px;border-radius:50%;background:var(--brasa);display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;line-height:1.1;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.sello b{display:block;font-size:2.1rem}
+.sello span{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-family:Manrope,sans-serif}
 
 /* Aviso Navidad */
 .navidad{background:var(--brasa);color:#fff}
@@ -136,9 +137,11 @@ footer a{color:#a99b8e}
 
 @media (max-width:900px){
  nav{display:none}
- .sello{display:none}
- .hero{min-height:86vh}
- .hero::after{background:linear-gradient(0deg,rgba(20,14,10,.9) 0%,rgba(20,14,10,.55) 55%,rgba(20,14,10,.25) 100%)}
+ .hero{padding:120px 0 80px!important}
+ .hero .wrap{grid-template-columns:1fr;gap:50px}
+ .hero .foto .mini{left:-8px;bottom:-26px;width:38%}
+ .sello{width:100px;height:100px;right:-6px;top:-22px}
+ .sello b{font-size:1.6rem}
  section{padding:76px 0}
  .asados{grid-template-columns:1fr 1fr}
  .a1,.a2{grid-column:span 2;min-height:300px}
@@ -175,18 +178,23 @@ footer a{color:#a99b8e}
  </div>
 </header>
 
-<section class="hero" style="padding:0">
- <img src="img/hero-pollos.jpg" alt="Dos pollos asados dorados sobre una fuente de barro con lechuga" fetchpriority="high">
+<section class="hero">
  <div class="wrap">
-  <span class="eyebrow" style="color:#f3a66b">Asados para llevar en Pamplona</span>
-  <h1>Recién asado, <em>listo para llevar</em></h1>
-  <p>Pollo, gorrín, cordero, cabrito y conejo hechos cada día. Tú encargas, nosotros encendemos el horno.</p>
-  <div class="btns">
-   <a class="btn btn-brasa" href="tel:+34948171000"><svg><use href="#i-tel"/></svg>Encarga: 948 17 10 00</a>
-   <a class="btn btn-linea" href="#asados">Ver nuestros asados</a>
+  <div>
+   <span class="eyebrow" style="color:#f3a66b">Asados para llevar en Pamplona</span>
+   <h1>Recién asado, <em>listo para llevar</em></h1>
+   <p>Pollo, gorrín, cordero, cabrito y conejo hechos cada día. Tú encargas, nosotros encendemos el horno.</p>
+   <div class="btns">
+    <a class="btn btn-brasa" href="tel:+34948171000"><svg><use href="#i-tel"/></svg>Encarga: 948 17 10 00</a>
+    <a class="btn btn-linea" href="#asados">Ver nuestros asados</a>
+   </div>
+  </div>
+  <div class="foto">
+   <img src="img/cordero.jpg" alt="Cordero lechal asado en fuente de barro" fetchpriority="high">
+   <img class="mini" src="img/pollo.jpg" alt="Pollos asados dorados">
+   <div class="sello"><div><span>Desde</span><b>1995</b><span>en Pamplona</span></div></div>
   </div>
  </div>
- <div class="sello"><div><span>Desde</span><b>1995</b><span>en Pamplona</span></div></div>
 </section>
 
 <div class="navidad">
@@ -306,6 +314,5 @@ footer a{color:#a99b8e}
 </footer>
 
 <a class="llamar-movil" href="tel:+34948171000" aria-label="Llamar para encargar"><svg><use href="#i-tel"/></svg></a>
-<div class="propuesta">Propuesta de rediseño · Online Navarra</div>
 </body>
 </html>
