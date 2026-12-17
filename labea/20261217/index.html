@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asados Labea · Asados para llevar en Pamplona desde 1995</title>
+<meta name="description" content="Pollo, gorrín, cordero, cabrito y conejo asados, recién hechos y listos para llevar. Encárgalo en el 948 17 10 00. C/ Esquíroz, 7, Pamplona.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brasa:#c9561f;--brasa-2:#e07a35;--carbon:#1c1613;--carbon-2:#2a211c;--crema:#f6efe4;--papel:#fbf7f1;--texto:#2b231e;--gris:#6f635a;--linea:#e7ddcf;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--texto);background:var(--papel);font-size:17px;line-height:1.6}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;margin:0}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--brasa)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-brasa{background:var(--brasa);color:#fff}
+.btn-brasa:hover{background:var(--brasa-2)}
+.btn-linea{border:2px solid rgba(255,255,255,.7);color:#fff}
+.btn svg{width:20px;height:20px}
+
+/* Cabecera */
+header{position:absolute;top:0;left:0;right:0;z-index:20;color:#fff}
+.cab{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.marca{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.marca b{font-family:Fraunces,serif;font-size:1.7rem;letter-spacing:.02em}
+.marca span{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-top:5px}
+nav ul{list-style:none;display:flex;gap:30px;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:500;opacity:.9}
+nav a:hover{opacity:1;color:var(--brasa-2)}
+.tel-cab{font-weight:700;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:10px 18px;border-radius:999px;backdrop-filter:blur(6px)}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;color:#fff;background:var(--carbon);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,14,10,.82) 0%,rgba(20,14,10,.45) 48%,rgba(20,14,10,0) 75%),linear-gradient(0deg,rgba(20,14,10,.55),rgba(20,14,10,0) 40%)}
+.hero .wrap{position:relative;z-index:2;padding:0 0 11vh}
+.hero h1{font-size:clamp(2.6rem,6vw,5rem);max-width:12ch;margin:14px 0 20px}
+.hero h1 em{font-style:italic;color:#f3a66b}
+.hero p{font-size:1.2rem;max-width:34ch;opacity:.92;margin:0 0 32px}
+.hero .btns{display:flex;gap:14px;flex-wrap:wrap}
+.sello{position:absolute;right:4%;bottom:10vh;z-index:2;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.55);display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;line-height:1.1;backdrop-filter:blur(4px);background:rgba(28,22,19,.35)}
+.sello b{display:block;font-size:2.3rem}
+.sello span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-family:Manrope,sans-serif}
+
+/* Aviso Navidad */
+.navidad{background:var(--brasa);color:#fff}
+.navidad .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;flex-wrap:wrap}
+.navidad p{margin:0;font-size:1.05rem}
+.navidad a{font-weight:700;white-space:nowrap}
+
+section{padding:110px 0}
+.tit{max-width:640px;margin-bottom:54px}
+.tit h2{font-size:clamp(2rem,4vw,3.1rem);margin:12px 0 16px}
+.tit p{color:var(--gris);margin:0;font-size:1.08rem}
+
+/* Asados */
+.asados{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.asado{position:relative;border-radius:var(--r);overflow:hidden;background:var(--carbon);color:#fff;min-height:340px;display:flex;align-items:flex-end;text-decoration:none}
+.asado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.asado:hover img{transform:scale(1.05)}
+.asado::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,14,10,.85),rgba(20,14,10,0) 55%)}
+.asado div{position:relative;z-index:2;padding:26px}
+.asado h3{font-size:1.75rem;margin-bottom:6px}
+.asado p{margin:0;opacity:.88;font-size:.95rem}
+.a1{grid-column:span 3;min-height:430px}.a2{grid-column:span 3;min-height:430px}
+.a3,.a4,.a5{grid-column:span 2}
+.mas{text-align:center;margin-top:40px}
+.mas a{color:var(--brasa);font-weight:700}
+
+/* Calidad */
+.calidad{background:var(--carbon);color:var(--crema)}
+.calidad .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.calidad .foto{border-radius:var(--r);overflow:hidden;position:relative}
+.calidad .foto img{width:100%;aspect-ratio:4/3.2;object-fit:cover}
+.calidad .tit p{color:#c9bcae}
+.puntos{display:grid;gap:26px}
+.punto{display:grid;grid-template-columns:52px 1fr;gap:18px}
+.punto i{width:52px;height:52px;border-radius:50%;background:rgba(224,122,53,.16);color:var(--brasa-2);display:grid;place-items:center}
+.punto i svg{width:24px;height:24px}
+.punto h3{font-size:1.3rem;margin:4px 0 4px;color:#fff}
+.punto p{margin:0;color:#c9bcae}
+
+/* Pasos */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:p}
+.paso{background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:34px 30px}
+.paso::before{counter-increment:p;content:counter(p);font-family:Fraunces,serif;font-size:3rem;color:var(--brasa);line-height:1;display:block;margin-bottom:14px}
+.paso h3{font-size:1.35rem;margin-bottom:8px}
+.paso p{margin:0;color:var(--gris)}
+.paso a{color:var(--brasa);font-weight:700;text-decoration:none}
+
+/* Celebraciones */
+.celebra{background:var(--crema)}
+.celebra .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.chips span{background:#fff;border:1px solid var(--linea);padding:10px 18px;border-radius:999px;font-weight:500}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duo img{border-radius:var(--r);width:100%;aspect-ratio:1;object-fit:cover}
+.duo img:last-child{margin-top:50px}
+
+/* Complementos */
+.compl .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.compl img{border-radius:var(--r);width:100%;aspect-ratio:16/10;object-fit:cover}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--linea);font-size:1.05rem}
+.lista li b{font-family:Fraunces,serif;color:var(--brasa)}
+
+/* Visítanos */
+.visita{background:var(--carbon-2);color:var(--crema);padding:0}
+.visita .grid{display:grid;grid-template-columns:1fr 1fr}
+.visita .txt{padding:90px 7% 90px 0}
+.visita h2{font-size:clamp(2rem,4vw,3rem);margin:12px 0 26px;color:#fff}
+.dato{margin-bottom:22px}
+.dato b{display:block;color:#fff;font-size:1.05rem}
+.dato span{color:#c9bcae}
+.tel-grande{font-family:Fraunces,serif;font-size:2.4rem;color:#f3a66b;text-decoration:none;display:inline-block;margin:6px 0 26px}
+.visita .mapa{min-height:480px}
+.visita iframe{width:100%;height:100%;border:0;filter:grayscale(.3)}
+
+footer{background:var(--carbon);color:#a99b8e;font-size:.9rem;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#a99b8e}
+
+/* Botón móvil */
+.llamar-movil{display:none}
+
+/* Aviso de propuesta */
+.propuesta{position:fixed;left:16px;bottom:16px;z-index:50;background:#fff;color:var(--texto);font-size:.8rem;padding:8px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+
+@media (max-width:900px){
+ nav{display:none}
+ .sello{display:none}
+ .hero{min-height:86vh}
+ .hero::after{background:linear-gradient(0deg,rgba(20,14,10,.9) 0%,rgba(20,14,10,.55) 55%,rgba(20,14,10,.25) 100%)}
+ section{padding:76px 0}
+ .asados{grid-template-columns:1fr 1fr}
+ .a1,.a2{grid-column:span 2;min-height:300px}
+ .a3,.a4{grid-column:span 1;min-height:240px}
+ .a5{grid-column:span 2;min-height:260px}
+ .calidad .grid,.celebra .grid,.compl .grid,.visita .grid{grid-template-columns:1fr;gap:40px}
+ .pasos{grid-template-columns:1fr}
+ .visita .txt{padding:70px 4%}
+ .visita .mapa{min-height:320px}
+ .llamar-movil{display:flex;position:fixed;right:16px;bottom:16px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--brasa);color:#fff;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+ .llamar-movil svg{width:28px;height:28px}
+ .tel-cab{padding:8px 14px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+ <symbol id="i-fuego" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 22c4 0 7-2.7 7-6.8 0-4.4-3.3-6.9-4.6-10.7-.2-.6-1-.7-1.3-.1-1.1 2-1.2 3.8-3.1 5.6-.3-1-.9-1.8-1.6-2.4-.4-.3-1-.1-1.1.4C6.7 10.5 5 12.4 5 15.2 5 19.3 8 22 12 22z"/></symbol>
+ <symbol id="i-corazon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+ <symbol id="i-bolsa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap cab">
+  <a class="marca" href="#"><b>Asados Labea</b><span>Asados para llevar · Pamplona</span></a>
+  <nav><ul>
+   <li><a href="#asados">Nuestros asados</a></li>
+   <li><a href="#encargar">Cómo encargar</a></li>
+   <li><a href="#complementos">Complementos</a></li>
+   <li><a href="#visitanos">Dónde estamos</a></li>
+  </ul></nav>
+  <a class="tel-cab" href="tel:+34948171000">948 17 10 00</a>
+ </div>
+</header>
+
+<section class="hero" style="padding:0">
+ <img src="img/hero-pollos.jpg" alt="Dos pollos asados dorados sobre una fuente de barro con lechuga" fetchpriority="high">
+ <div class="wrap">
+  <span class="eyebrow" style="color:#f3a66b">Asados para llevar en Pamplona</span>
+  <h1>Recién asado, <em>listo para llevar</em></h1>
+  <p>Pollo, gorrín, cordero, cabrito y conejo hechos cada día. Tú encargas, nosotros encendemos el horno.</p>
+  <div class="btns">
+   <a class="btn btn-brasa" href="tel:+34948171000"><svg><use href="#i-tel"/></svg>Encarga: 948 17 10 00</a>
+   <a class="btn btn-linea" href="#asados">Ver nuestros asados</a>
+  </div>
+ </div>
+ <div class="sello"><div><span>Desde</span><b>1995</b><span>en Pamplona</span></div></div>
+</section>
+
+<div class="navidad">
+ <div class="wrap">
+  <p>🎄 <b>Precios de Navidad</b> en cordero, cabrito y gorrín del 18 de diciembre al 9 de enero. Encarga con tiempo: estas fechas vuelan.</p>
+  <a href="../asados-llevar-pamplona.html">Ver precios →</a>
+ </div>
+</div>
+
+<section id="asados">
+ <div class="wrap">
+  <div class="tit">
+   <span class="eyebrow">Nuestros asados</span>
+   <h2>Cinco asados, un mismo cuidado</h2>
+   <p>Por enteros, medios, cuartos y raciones, para que encargues justo lo que necesitas, seáis dos o quince.</p>
+  </div>
+  <div class="asados">
+   <a class="asado a1" href="../asados-llevar-pamplona.html"><img src="img/cordero.jpg" alt="Cordero lechal asado" loading="lazy"><div><h3>Cordero lechal</h3><p>Dorado por fuera y tierno por dentro. El clásico de las grandes ocasiones.</p></div></a>
+   <a class="asado a2" href="../asados-llevar-pamplona.html"><img src="img/gorrin.jpg" alt="Gorrín lechal asado" loading="lazy"><div><h3>Gorrín lechal</h3><p>Piel crujiente y carne jugosa, entero o por partes.</p></div></a>
+   <a class="asado a3" href="../asados-llevar-pamplona.html"><img src="img/pollo.jpg" alt="Pollos asados" loading="lazy"><div><h3>Pollo asado</h3><p>Entero o medio. El de todos los domingos.</p></div></a>
+   <a class="asado a4" href="../asados-llevar-pamplona.html"><img src="img/cabrito.jpg" alt="Cabrito lechal asado" loading="lazy"><div><h3>Cabrito lechal</h3><p>Sabor suave y delicado.</p></div></a>
+   <a class="asado a5" href="../asados-llevar-pamplona.html"><img src="img/conejo.jpg" alt="Conejo asado" loading="lazy"><div><h3>Conejo</h3><p>Entero o medio, muy fácil de compartir.</p></div></a>
+  </div>
+  <p class="mas"><a href="../asados-llevar-pamplona.html">Ver tamaños y precios →</a></p>
+ </div>
+</section>
+
+<section class="calidad">
+ <div class="wrap grid">
+  <div class="foto"><img src="img/asador.jpg" alt="Asador con pollos dorándose en el obrador de Asados Labea" loading="lazy"></div>
+  <div>
+   <div class="tit" style="margin-bottom:38px">
+    <span class="eyebrow" style="color:#f3a66b">Por qué Labea</span>
+    <h2 style="color:#fff">Más de treinta años asando para Pamplona</h2>
+    <p>Desde 1995 somos un punto de referencia para encargar un buen asado. Lo que nos ha traído hasta aquí es sencillo: buen producto y trato de casa.</p>
+   </div>
+   <div class="puntos">
+    <div class="punto"><i><svg><use href="#i-fuego"/></svg></i><div><h3>Recién hecho, cada día</h3><p>Asamos para que te lo lleves en su punto, listo para servir en casa o donde quieras.</p></div></div>
+    <div class="punto"><i><svg><use href="#i-corazon"/></svg></i><div><h3>La máxima calidad</h3><p>Cuidamos al máximo cada producto, porque un buen asado empieza en lo que se mete al horno.</p></div></div>
+    <div class="punto"><i><svg><use href="#i-bolsa"/></svg></i><div><h3>Trato familiar</h3><p>Te asesoramos sobre cantidades y raciones para que no falte ni sobre.</p></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="encargar">
+ <div class="wrap">
+  <div class="tit">
+   <span class="eyebrow">Cómo encargar</span>
+   <h2>Tu asado en tres pasos</h2>
+   <p>Olvídate de encender el horno, manchar la cocina y estar pendiente de la cocción.</p>
+  </div>
+  <div class="pasos">
+   <div class="paso"><h3>Llámanos</h3><p>Haz tu encargo en el <a href="tel:+34948171000">948 17 10 00</a>. En fechas señaladas, mejor con unos días de antelación.</p></div>
+   <div class="paso"><h3>Elige asado y tamaño</h3><p>Entero, 3/4, medio, cuarto o ración, y añade patatas panaderas, fritos o ensalada.</p></div>
+   <div class="paso"><h3>Recógelo calentito</h3><p>Pasa a por él por C/ Esquíroz, 7, en Pamplona, a la hora acordada.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="celebra">
+ <div class="wrap grid">
+  <div>
+   <div class="tit" style="margin-bottom:28px">
+    <span class="eyebrow">Para tus celebraciones</span>
+    <h2>El asado que pone a todos de acuerdo</h2>
+    <p>Cuando sois muchos en la mesa, el asado lo traemos nosotros.</p>
+   </div>
+   <div class="chips">
+    <span>Comidas familiares</span><span>Reuniones de amigos</span><span>Navidad</span><span>Comuniones y bautizos</span><span>Comidas de empresa</span><span>San Fermín</span>
+   </div>
+   <p style="margin-top:34px"><a class="btn btn-brasa" href="tel:+34948171000"><svg><use href="#i-tel"/></svg>Reserva tu asado</a></p>
+  </div>
+  <div class="duo"><img src="img/cordero-sq.jpg" alt="Cordero asado en fuente de barro" loading="lazy"><img src="img/gorrin-sq.jpg" alt="Cochinillo asado en fuente de barro" loading="lazy"></div>
+ </div>
+</section>
+
+<section id="complementos" class="compl">
+ <div class="wrap grid">
+  <img src="img/patatas.jpg" alt="Patatas panaderas recién hechas" loading="lazy">
+  <div>
+   <div class="tit" style="margin-bottom:24px">
+    <span class="eyebrow">Complementos</span>
+    <h2>Para acompañar</h2>
+   </div>
+   <ul class="lista">
+    <li>Patatas panaderas y fritas <b>3 €</b></li>
+    <li>Fritos caseros <b>1,5 €/ud.</b></li>
+    <li>Pimientos verdes <b>1 €/ud.</b></li>
+    <li>Ensalada mixta <b>5 €</b></li>
+    <li>Ensaladilla <b>6 €</b></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section id="visitanos" class="visita">
+ <div class="grid">
+  <div class="mapa"><iframe title="Mapa: Asados Labea, C/ Esquíroz 7, Pamplona" loading="lazy" src="https://maps.google.com/maps?q=Asados%20Labea%2C%20Calle%20Esqu%C3%ADroz%207%2C%20Pamplona&z=16&output=embed"></iframe></div>
+  <div class="txt">
+   <span class="eyebrow" style="color:#f3a66b">Dónde estamos</span>
+   <h2>Te esperamos en Iturrama</h2>
+   <div class="dato"><b>C/ Esquíroz, 7 bajo</b><span>31007 Pamplona · Navarra</span></div>
+   <div class="dato"><b>Horario</b><span>Mañanas, de lunes a domingo: de 10:00 a 15:00<br>Tardes de viernes: de 18:00 a 22:00<br>Tardes de sábado y vísperas de festivo: consultar</span></div>
+   <span class="eyebrow" style="color:#c9bcae">Encargos</span><br>
+   <a class="tel-grande" href="tel:+34948171000">948 17 10 00</a><br>
+   <a class="btn btn-brasa" href="tel:+34948171000"><svg><use href="#i-tel"/></svg>Llamar ahora</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <span>© Asados Labea · <a href="../aviso-legal.html">Aviso legal</a> · <a href="../politica-cookies.html">Política de cookies</a></span>
+  <span>Web diseñada por <a href="https://www.onlinenavarra.com">Online Navarra</a></span>
+ </div>
+</footer>
+
+<a class="llamar-movil" href="tel:+34948171000" aria-label="Llamar para encargar"><svg><use href="#i-tel"/></svg></a>
+<div class="propuesta">Propuesta de rediseño · Online Navarra</div>
+</body>
+</html>
