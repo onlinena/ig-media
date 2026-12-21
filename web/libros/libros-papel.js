@@ -9,7 +9,7 @@
     var c = document.getElementById("vlAmazon");
     if (!c || c.dataset.ok) return;
     c.dataset.ok = "1";
-    c.innerHTML = '<h2 class="vl-h2">Los libros en Amazon</h2><p class="vl-note" style="margin-bottom:18px">«Tu voz en el árbol» tiene dos ediciones, con las preguntas pensadas para ella o para él, y los mismos 12 códigos. «Tu familia en el árbol» es el cuaderno de genealogía.</p>' + row;
+    c.innerHTML = '<h2 class="vl-h2">Los libros en Amazon</h2><p class="vl-note" style="margin-bottom:18px">«Tu voz en el árbol» tiene dos ediciones, con las preguntas pensadas para ella o para él, y los mismos 12 códigos. «Tu familia en el árbol» es el cuaderno de genealogía.</p>' + row.split('class="btn"').join('class="vl-b gold"');
   }
   var app = document.getElementById("vlApp");
   if (app){ new MutationObserver(libro).observe(app, { childList: true, subtree: true }); libro(); }
