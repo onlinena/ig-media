@@ -210,13 +210,14 @@ def main():
     nfr = int(dur * FPS)
 
     def escena_gancho(img, t):
-        pega(img, eti, W / 2, 560 - 40 * (1 - suave(t / .4)), suave(t / .4))
+        # Gancho y etiqueta visibles desde el primer cuadro: Instagram usa el
+        # cuadro 0 como portada si no se le da otra (Yolanda: siempre portada).
+        pega(img, eti, W / 2, 560, 1.0)
         alto = int(fg.size * 1.2)
         y0 = 960 - alto * len(gancho) / 2 + alto / 2
         for i, g in enumerate(gancho):
-            p = (t - .15 - i * .18) / .45
-            pega(img, g, W / 2, y0 + i * alto + 60 * (1 - suave(p)), suave(p))
-        p = (t - 1.6) / .5
+            pega(img, g, W / 2, y0 + i * alto, 1.0)
+        p = (t - 1.0) / .5
         pega(img, sigue, W / 2, 960 + alto * len(gancho) / 2 + 130, suave(p))
 
     def escena_vale(img, t, k):
@@ -261,7 +262,7 @@ def main():
     ff.stdin.close(); ff.wait()
     os.remove(tmp)
     if portada:  # portada: el gancho completo
-        cuadro(int(2.4 * FPS)).save(portada, quality=90)
+        cuadro(int(2.0 * FPS)).save(portada, quality=90)
     print(f'{salida}: {dur:.1f} s, {nfr} cuadros')
 
 
