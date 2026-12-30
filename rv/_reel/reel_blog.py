@@ -4,7 +4,7 @@
 Uso: python3 reel_blog.py datos.json salida.mp4 [portada.jpg]
 datos.json: {"gancho": "...", "ideas": ["una ruta de montaña al mes", ...] (3-4),
              "etiqueta": "Ideas para Año Nuevo", "estilo": opcional (ver estilos.py)}
-El diseño cambia solo cada día (estilos.py).
+El diseño se alterna solo: un día el oscuro y otro el claro (estilos.py).
 Escenas: gancho (3 s) → 1 vale por idea (2,6 s c/u) → cierre con llamada a crear el vale (4 s).
 Todo el texto queda en la zona segura de Reels (sin tapar con los botones de Instagram)
 y centrado, para que el recorte 3:4 de la cuadrícula del perfil también se lea.
