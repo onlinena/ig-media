@@ -3,7 +3,8 @@
 
 Uso: python3 reel_blog.py datos.json salida.mp4 [portada.jpg]
 datos.json: {"gancho": "...", "ideas": ["una ruta de montaña al mes", ...] (3-4),
-             "etiqueta": "Ideas para Año Nuevo"}
+             "etiqueta": "Ideas para Año Nuevo", "estilo": opcional (ver estilos.py)}
+El diseño se alterna solo: un día el oscuro y otro el claro (estilos.py).
 Escenas: gancho (3 s) → 1 vale por idea (2,6 s c/u) → cierre con llamada a crear el vale (4 s).
 Todo el texto queda en la zona segura de Reels (sin tapar con los botones de Instagram)
 y centrado, para que el recorte 3:4 de la cuadrícula del perfil también se lea.
@@ -143,14 +144,15 @@ def pega(base, capa, x, y, alfa=1.0, angulo=0.0, escala=1.0):
     base.alpha_composite(capa, (int(x - capa.width / 2), int(y - capa.height / 2)))
 
 
-def musica(ruta, dur):
+def musica(ruta, dur, bpm=112, tono=1.0):
     """Base instrumental propia (sin derechos): acordes suaves + ritmo ligero a 112 bpm."""
     sr = 44100
     n = int(sr * dur)
     t = np.arange(n) / sr
     out = np.zeros(n, dtype=np.float32)
-    bpm = 112; beat = 60 / bpm
+    beat = 60 / bpm
     acordes = [[261.63, 329.63, 392.00], [196.00, 246.94, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 349.23]]
+    acordes = [[f * tono for f in a] for a in acordes]
     compas = beat * 4
     for i in range(int(dur / compas) + 1):
         ac = acordes[i % 4]
@@ -184,6 +186,23 @@ def musica(ruta, dur):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes(pcm.tobytes())
 
 
+def exporta(cuadro, dur, salida, portada=None, bpm=112, tono=1.0):
+    tmp = salida + '.wav'
+    nfr = int(dur * FPS)
+    musica(tmp, dur, bpm, tono)
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
+                           '-i', '-', '-i', tmp, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+                           '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', salida],
+                          stdin=subprocess.PIPE)
+    for i in range(nfr):
+        ff.stdin.write(cuadro(i).tobytes())
+    ff.stdin.close(); ff.wait()
+    os.remove(tmp)
+    if portada:  # portada: el gancho completo
+        cuadro(int(2.0 * FPS)).save(portada, quality=90)
+    print(f'{salida}: {dur:.1f} s, {nfr} cuadros')
+
+
 def main():
     datos = json.load(open(sys.argv[1], encoding='utf-8'))
     salida = sys.argv[2]
@@ -191,6 +210,16 @@ def main():
     ideas = [i.strip() for i in datos['ideas'] if i.strip()][:4]
     ideas = [i[0].lower() + i[1:] if i[:2] != i[:2].upper() else i for i in ideas]
     etiqueta = datos.get('etiqueta', 'Ideas de regalo').upper()
+
+    import estilos
+    nombre = estilos.elige(datos)
+    if nombre != 'noche':
+        datos['ideas'] = ideas
+        st = estilos.crea(nombre, datos)
+        dur = estilos.T_G + estilos.T_V * len(ideas) + estilos.T_C
+        exporta(lambda i: st.frame(i / FPS).convert('RGB'), dur, salida, portada, *st.musica)
+        print('estilo:', nombre)
+        return
 
     BG = fondo()
     # --- capas
@@ -251,20 +280,9 @@ def main():
             escena_cierre(img, t - T_G - T_V * len(vales))
         return img.convert('RGB')
 
-    tmp = salida + '.wav'
-    musica(tmp, dur)
-    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS),
-                           '-i', '-', '-i', tmp, '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
-                           '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', salida],
-                          stdin=subprocess.PIPE)
-    for i in range(nfr):
-        ff.stdin.write(cuadro(i).tobytes())
-    ff.stdin.close(); ff.wait()
-    os.remove(tmp)
-    if portada:  # portada: el gancho completo
-        cuadro(int(2.0 * FPS)).save(portada, quality=90)
-    print(f'{salida}: {dur:.1f} s, {nfr} cuadros')
+    exporta(cuadro, dur, salida, portada)
 
 
 if __name__ == '__main__':
+    sys.modules['reel_blog'] = sys.modules['__main__']
     main()

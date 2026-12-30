@@ -39,6 +39,17 @@ def main():
     os.makedirs(out, exist_ok=True)
     ideas = [i.strip() for i in datos['ideas'] if i.strip()][:4]
     ideas = [i[0].lower() + i[1:] if i[:2] != i[:2].upper() else i for i in ideas]
+    import estilos
+    nombre = estilos.elige(datos)
+    if nombre != 'noche':
+        datos['ideas'] = ideas
+        st = estilos.crea(nombre, datos, carrusel=True)
+        rutas = [os.path.join(out, f'{pre}-{k + 1}.jpg') for k in range(len(ideas) + 2)]
+        for k, r in enumerate(rutas): guarda(st.escena(k, estilos.FIN), r)
+        print(','.join(os.path.basename(r) for r in rutas))
+        print('estilo:', nombre, file=sys.stderr)
+        return
+
     BG = fondo()
     rutas = []
 
